@@ -97,9 +97,9 @@ const PRODUCTS=[
   "brand": "Hair & Lip",
   "orig": 150000,
   "price": 150000,
-  "cover": "photos/s1.webp",
+  "cover": "photos/p1797765095695-0.webp",
   "imgs": [
-   "photos/s1.webp",
+   "photos/p1797765095695-0.webp",
    "photos/p1797765056617-1.webp",
    "photos/p1797765058385-2.webp"
   ],
