@@ -1,5 +1,5 @@
 // 상품 목록 (관리자 화면에서 자동 저장돼요)
-const BRANDS=["Essello & Facefood","Celladix 131 Line","Exoreju Anti Aging","Sug Sug","Altist","Hair & Lip","Other"];
+const BRANDS=["Essello & Facefood","Celladix 131 Line","Exoreju Anti Aging","Sug Sug","Altist","Hair & Lip & Toothpaste","Other"];
 const PRODUCTS=[
  {
   "name": "Deep Exfoliation Gel",
@@ -94,7 +94,7 @@ const PRODUCTS=[
  },
  {
   "name": "Dr.Melaxin Bondex Clinic",
-  "brand": "Hair & Lip",
+  "brand": "Hair & Lip & Toothpaste",
   "orig": 150000,
   "price": 150000,
   "cover": "photos/p1797765095695-0.webp",
@@ -107,7 +107,7 @@ const PRODUCTS=[
  },
  {
   "name": "DK Chlorella Scalp Scaling",
-  "brand": "Hair & Lip",
+  "brand": "Hair & Lip & Toothpaste",
   "orig": 52000,
   "price": 52000,
   "cover": "photos/p1797766024218-0.webp",
@@ -120,7 +120,7 @@ const PRODUCTS=[
  },
  {
   "name": "Retinol+ Lip Treamtment",
-  "brand": "Hair & Lip",
+  "brand": "Hair & Lip & Toothpaste",
   "orig": 59000,
   "price": 59000,
   "cover": "photos/p1797767113820-0.webp",
@@ -133,7 +133,7 @@ const PRODUCTS=[
  },
  {
   "name": "Anti-Plaque premium toothpaste",
-  "brand": "Hair & Lip",
+  "brand": "Hair & Lip & Toothpaste",
   "orig": 67000,
   "price": 67000,
   "cover": "photos/p1797767752502-0.webp",
