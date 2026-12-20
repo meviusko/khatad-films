@@ -19,9 +19,9 @@ const PRODUCTS=[
   "brand": "Essello & Facefood",
   "orig": 170000,
   "price": 85000,
-  "cover": "photos/p1796477963132-0.webp",
+  "cover": "photos/p1797768001934-0.webp",
   "imgs": [
-   "photos/p1796477963132-0.webp",
+   "photos/p1797768001934-0.webp",
    "photos/p1796477964851-1.webp",
    "photos/p1796477966474-2.webp"
   ],
