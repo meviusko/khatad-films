@@ -65,6 +65,8 @@ label{display:block;margin-top:10px;font-size:13px;color:var(--mut)}.ok{text-ali
 .ok .ins{color:var(--fg);font-size:min(18px,4.9vw);line-height:1.75;margin:10px 0 14px}.ok .ins span{display:block}.ok .ins b{font-weight:700}
 @media(max-width:340px){.ok .ins{font-size:14.2px}}
 .ok .amt small{color:#1f4e79;font-weight:600}.ok .amt b{color:#1f4e79}
+#mu{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:0;background:#3d5a73;color:#fff;font-size:24px;line-height:48px;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:9;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mu.off{opacity:.6}#mu.off::after{content:"";position:absolute;left:12px;right:12px;top:23px;height:2.5px;background:#fff;border-radius:2px;transform:rotate(-45deg)}
 </style></head><body>
 <div class="pg"><div class="w">
 <img class="lg-img" src="img/yoojinpick.png" alt="Yoo Jin Pick">
@@ -137,4 +139,27 @@ const A={
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.i,t)});
 render();
 if(location.hash==="#admin"){const s=document.createElement("script");s.src="admin.js?v="+Date.now();s.onload=()=>setTimeout(()=>{if(!A.bnew||!A.sold)alert("admin.js 파일이 옛날 버전이에요.\nGitHub의 admin.js를 새 파일로 교체해 주세요.")},1500);document.body.appendChild(s)}
-</script></body></html>
+</script><script>
+/* 배경 음악: 브라우저 규칙상 소리는 화면을 처음 터치/클릭할 때부터 시작돼요. 왼쪽 아래 ♪ 버튼으로 끄고 켤 수 있어요. */
+(function(){
+ if(location.hash==="#admin")return;
+ const au=new Audio("bgm.mp3");au.loop=true;au.preload="auto";au.volume=0;
+ const VOL=0.3,btn=document.createElement("button");btn.id="mu";btn.type="button";btn.textContent="♪";btn.setAttribute("aria-label","Music");
+ let want=true,on=false,t=null,hidden=false;
+ try{want=localStorage.getItem("nrmusic")!=="off"}catch(e){}
+ const ui=()=>btn.classList.toggle("off",!on);
+ const fade=(to,ms,done)=>{clearInterval(t);const from=au.volume,st=Date.now();t=setInterval(()=>{const k=Math.min(1,(Date.now()-st)/ms);au.volume=from+(to-from)*k;if(k>=1){clearInterval(t);done&&done()}},50)};
+ const play=()=>{au.play().then(()=>{on=true;ui();fade(VOL,2500);detach()}).catch(()=>{on=false;ui()})};
+ const stop=()=>{on=false;ui();fade(0,600,()=>au.pause())};
+ const gest=e=>{if(!want||on||(e.target.closest&&e.target.closest("#mu")))return;play()};
+ const evs=["click","touchend","keydown"];
+ const attach=()=>evs.forEach(n=>document.addEventListener(n,gest,true));
+ const detach=()=>evs.forEach(n=>document.removeEventListener(n,gest,true));
+ btn.addEventListener("click",()=>{if(on){want=false;try{localStorage.setItem("nrmusic","off")}catch(e){}stop()}else{want=true;try{localStorage.setItem("nrmusic","on")}catch(e){}play()}});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){if(on){hidden=true;au.pause()}}else if(hidden&&want){hidden=false;au.play().catch(()=>{})}});
+ au.addEventListener("error",()=>{btn.remove();detach()});
+ document.body.appendChild(btn);ui();
+ if(want){attach();au.play().then(()=>{on=true;ui();fade(VOL,2500);detach()}).catch(()=>{})}
+})();
+</script>
+</body></html>
