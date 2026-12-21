@@ -62,6 +62,9 @@ label{display:block;margin-top:10px;font-size:13px;color:var(--mut)}.ok{text-ali
 .btn.dis{background:#c9c9c9;border-color:#c9c9c9;color:#fff;cursor:not-allowed}.eds{display:flex;gap:10px;justify-content:center}
 .ok .t{font-size:23px}.ok .d{font-size:17px;line-height:1.55}.ok .ln small,.ok .cl small{font-size:16px}.ok .ln b,.ok .cl b{font-size:23px}.ok .cl em{font-size:15px}.ok .ln{padding:9px 0}.ok .cl{padding:12px}.ok .btn{font-size:19px;padding:16px}
 .ok .cl b{font-size:min(21px,5.5vw);white-space:nowrap;word-break:normal;letter-spacing:0}.ok .cl{padding:12px 6px}
+.ok .ins{color:var(--fg);font-size:min(18px,4.9vw);line-height:1.75;margin:10px 0 14px}.ok .ins span{display:block}.ok .ins b{font-weight:700}
+@media(max-width:340px){.ok .ins{font-size:14.2px}}
+.ok .amt small{color:#1f4e79;font-weight:600}.ok .amt b{color:#1f4e79}
 </style></head><body>
 <div class="pg"><div class="w">
 <img class="lg-img" src="img/yoojinpick.png" alt="Yoo Jin Pick">
@@ -120,8 +123,8 @@ const A={
   cart={};save();render();
   const BK=(typeof BANK!=="undefined"&&Array.isArray(BANK))?BANK:[];
   show(`<div class="ok"><div class="t">Захиалга бүртгэгдлээ</div>
-  <p class="d">Доорх данс руу шилжүүлж, гүйлгээний утга дээр утасны дугаараа бичнэ үү.</p>
-  <div class="ln"><small>Шилжүүлэх дүн</small><b>${W(total)}</b></div>
+  <p class="d ins"><span>Та доорх дансруу төлбөрийг</span><span>шилжүүлж, гүйлгээний утга дээр</span><span><b>утасны дугаараа</b> бичнэ үү</span></p>
+  <div class="ln amt"><small>Шилжүүлэх дүн</small><b>${W(total)}</b></div>
   ${(()=>{const cl=x=>String(x).replace(/[()（）]/g,"").trim(),rows=BK.map(l=>{const k=l.indexOf(":");return{lab:k>=0?cl(l.slice(0,k)):"",val:cl(k>=0?l.slice(k+1):l)}}),isB=r=>/банк|bank|은행/i.test(r.lab),isH=r=>/эзэмшигч|holder|예금주/i.test(r.lab),bank=rows.find(isB);
    return rows.map(r=>{const acc=/дугаар|данс|account|계좌/i.test(r.lab);
     if(acc)return `<div class="cl" data-a="copy" data-t="${E(r.val)}"><small>${E(r.lab)}</small><b>${E(r.val)}</b><em>Дарж хуулах</em></div>`;
