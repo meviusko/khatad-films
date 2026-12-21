@@ -1,5 +1,7 @@
 // 관리자 화면: 주소 끝에 #admin 을 붙여 열었을 때만 불러와요.
-const GH = { owner: "meviusko", repo: "narae-company", branch: "main" };
+// 저장소 이름을 주소에서 자동으로 알아내요. (주소를 바꿔도 이 파일을 다시 고칠 필요가 없어요)
+const _h = location.hostname, _seg = location.pathname.split("/")[1] || "", _pg = _h.endsWith(".github.io");
+const GH = { owner: _pg ? _h.split(".")[0] : "meviusko", repo: _pg ? (_seg && !_seg.includes(".") ? _seg : _h) : "narae-company", branch: "main" };
 (async () => {
   let tok = localStorage.getItem("ghtok") || prompt("GitHub 토큰을 붙여넣어 주세요 (이 기기에 한 번만 저장돼요)");
   if (!tok) return;
@@ -25,7 +27,8 @@ const GH = { owner: "meviusko", repo: "narae-company", branch: "main" };
   }
   const form = (p, i) => show(`<div class="t">${i === "" ? "상품 추가" : "상품 수정"}</div>
    <select id="eb">${BRANDS.map(b => `<option${b == p.brand ? " selected" : ""}>${E(b)}</option>`).join("")}</select>
-   <input id="en" placeholder="상품명" value="${E(p.name)}"><input id="ep" type="number" placeholder="할인가 (₮ 투그릭, 0이면 가격 문의)" value="${E(p.price)}"><input id="eo" type="number" placeholder="정가 (₮ 투그릭, 선택)" value="${E(p.orig)}">
+   <input id="en" placeholder="상품명" value="${E(p.name)}"><label style="margin-top:12px">판매가 Борлуулалтын үнэ (₮, 0이면 가격 문의)</label><input id="ep" type="number" placeholder="예: 145000" value="${E(p.price)}">
+   <label style="margin-top:12px">할인가 Хямдралтай үнэ (₮, 할인할 때만 입력 · 비우면 할인 없음)</label><input id="eo" type="number" placeholder="비워두면 할인 표시 안 함" value="${p.sale > 0 ? E(p.sale) : ""}">
    <label style="display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--fg);font-size:15px"><input id="es" type="checkbox" style="width:20px;height:20px;margin:0"${p.soldout ? " checked" : ""}> 품절 (Нөөц дууссан)</label>
    <textarea id="ed" rows="7" placeholder="상세 설명">${E(p.desc)}</textarea>
    <small>사진 1~3장 (첫 번째가 대표 사진, 바꿀 사진만 선택)</small><input id="f0" type="file" accept="image/*"><input id="f1" type="file" accept="image/*"><input id="f2" type="file" accept="image/*">
@@ -35,12 +38,13 @@ const GH = { owner: "meviusko", repo: "narae-company", branch: "main" };
   A.newp = bi => form({ brand: BRANDS[bi] }, "");
   A.save = async (i, btn) => {
     const name = $("#en").value.trim(); if (!name) { $("#fe").textContent = "상품명을 입력하세요."; return; }
+    const _pr = +$("#ep").value || 0, _sl = +$("#eo").value || 0; if (_sl > 0 && (_pr <= 0 || _sl >= _pr)) { $("#fe").textContent = "할인가는 판매가보다 작아야 해요. (할인을 안 할 때는 비워두세요)"; return; }
     btn.disabled = true; btn.textContent = "저장 중...";
     try {
       const old = i === "" ? null : PRODUCTS[i], imgs = old ? old.imgs.slice() : [];
       for (let k = 0; k < 3; k++) { const f = $("#f" + k).files[0]; if (!f) continue; const im = await prep(f), path = "photos/p" + Date.now() + "-" + k + "." + im.ext; const r = await put(path, im.b64, null, "사진 추가"); if (!r.ok) throw new Error((await r.json()).message); imgs[k] = path; }
       const list = imgs.filter(Boolean), cover = list[0] || (old && old.cover) || "img/nr_logo.png";
-      const p = { name, brand: $("#eb").value, orig: +$("#eo").value || 0, price: +$("#ep").value || 0, cover, imgs: list.length ? list : [cover], desc: $("#ed").value, soldout: $("#es").checked };
+      const p = { name, brand: $("#eb").value, price: +$("#ep").value || 0, sale: +$("#eo").value || 0, cover, imgs: list.length ? list : [cover], desc: $("#ed").value, soldout: $("#es").checked };
       await commit(d => { if (old) { if (!d[i] || d[i].name !== old.name) throw new Error("다른 곳에서 수정됐어요. 새로고침 후 다시 해주세요."); d[i] = p; } else d.push(p); }, "상품 저장: " + name);
       op[p.brand] = true; render(); show(`<div class="ok"><div class="t">저장했어요</div><p class="d">사이트에는 1~2분 뒤 모든 고객 화면에 반영돼요.</p><button class="btn" data-a="close">확인</button></div>`);
     } catch (e) { btn.disabled = false; btn.textContent = "저장"; $("#fe").textContent = "저장 실패: " + e.message + " (토큰 권한이 Contents: Read and write 인지 확인하세요)"; }
