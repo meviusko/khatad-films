@@ -60,6 +60,8 @@ label{display:block;margin-top:10px;font-size:13px;color:var(--mut)}.ok{text-ali
 .sold{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(70,70,70,.88);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:12px;white-space:nowrap}
 .soldnote{display:block;text-align:center;color:#b3392f;background:#fdeceb;border:1px solid #f3c5c1;border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px;margin:0 0 10px}
 .btn.dis{background:#c9c9c9;border-color:#c9c9c9;color:#fff;cursor:not-allowed}.eds{display:flex;gap:10px;justify-content:center}
+.ok .t{font-size:23px}.ok .d{font-size:17px;line-height:1.55}.ok .ln small,.ok .cl small{font-size:16px}.ok .ln b,.ok .cl b{font-size:23px}.ok .cl em{font-size:15px}.ok .ln{padding:9px 0}.ok .cl{padding:12px}.ok .btn{font-size:19px;padding:16px}
+.ok .cl b{font-size:min(21px,5.5vw);white-space:nowrap;word-break:normal;letter-spacing:0}.ok .cl{padding:12px 6px}
 </style></head><body>
 <div class="pg"><div class="w">
 <img class="lg-img" src="img/yoojinpick.png" alt="Yoo Jin Pick">
@@ -118,11 +120,14 @@ const A={
   cart={};save();render();
   const BK=(typeof BANK!=="undefined"&&Array.isArray(BANK))?BANK:[];
   show(`<div class="ok"><div class="t">Захиалга бүртгэгдлээ</div>
-  <div class="ln"><small>Захиалгын код</small><div class="cd">${code}</div></div>
-  <p class="d">Доорх данс руу шилжүүлж, гүйлгээний утга дээр дээрх кодыг бичнэ үү.</p>
+  <p class="d">Доорх данс руу шилжүүлж, гүйлгээний утга дээр утасны дугаараа бичнэ үү.</p>
   <div class="ln"><small>Шилжүүлэх дүн</small><b>${W(total)}</b></div>
-  ${BK.map(l=>{const k=l.indexOf(":"),cl=x=>String(x).replace(/[()（）]/g,"").trim(),lab=k>=0?cl(l.slice(0,k)):"",val=cl(k>=0?l.slice(k+1):l),acc=/дугаар|данс|account|계좌/i.test(lab);
-   return acc?`<div class="cl" data-a="copy" data-t="${E(val)}"><small>${E(lab)}</small><b>${E(val)}</b><em>Дарж хуулах</em></div>`:`<div class="ln"><small>${E(lab)}</small><b>${E(val)}</b></div>`}).join("")}
+  ${(()=>{const cl=x=>String(x).replace(/[()（）]/g,"").trim(),rows=BK.map(l=>{const k=l.indexOf(":");return{lab:k>=0?cl(l.slice(0,k)):"",val:cl(k>=0?l.slice(k+1):l)}}),isB=r=>/банк|bank|은행/i.test(r.lab),isH=r=>/эзэмшигч|holder|예금주/i.test(r.lab),bank=rows.find(isB);
+   return rows.map(r=>{const acc=/дугаар|данс|account|계좌/i.test(r.lab);
+    if(acc)return `<div class="cl" data-a="copy" data-t="${E(r.val)}"><small>${E(r.lab)}</small><b>${E(r.val)}</b><em>Дарж хуулах</em></div>`;
+    if(r===bank)return `<div class="ln"><b>${E(r.val)}</b></div>`;
+    const lab=isH(r)?"Данс эзэмшигч":r.lab;
+    return `<div class="ln"><small>${E(lab)}</small><b>${E(r.val)}</b></div>`}).join("")})()}
   <p class="d">Төлбөр орсны дараа бид тантай холбогдоно.</p><button class="btn" data-a="close">Хаах</button></div>`)}
 };
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.i,t)});
