@@ -65,6 +65,7 @@ label{display:block;margin-top:10px;font-size:13px;color:var(--mut)}.ok{text-ali
 .ok .ins{color:var(--fg);font-size:min(18px,4.9vw);line-height:1.75;margin:10px 0 14px}.ok .ins span{display:block}.ok .ins b{font-weight:700}
 @media(max-width:340px){.ok .ins{font-size:14.2px}}
 .ok .amt small{color:#1f4e79;font-weight:600}.ok .amt b{color:#1f4e79}
+.stk{position:sticky;bottom:-24px;margin:6px -20px -24px;padding:10px 20px 24px;background:#fff;background:var(--card);box-shadow:0 -10px 12px -6px rgba(0,0,0,.10);border-radius:0 0 18px 18px}.stk .btn{margin-top:0}
 #mu{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:0;background:#3d5a73;color:#fff;font-size:24px;line-height:48px;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:9;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #mu.off{opacity:.6}#mu.off::after{content:"";position:absolute;left:12px;right:12px;top:23px;height:2.5px;background:#fff;border-radius:2px;transform:rotate(-45deg)}
 </style></head><body>
@@ -105,7 +106,7 @@ const A={
   show(`<img class="lg-img" src="img/yoojinpick.png" alt=""><div class="cr" id="cr">${p.imgs.map(s=>`<div class="sl"><img src="${s}" alt=""></div>`).join("")}</div>
   <div class="dt">${p.imgs.length>1?p.imgs.map((_,k)=>`<i class="${k?"":"on"}" data-a="dot" data-i="${k}"></i>`).join(""):""}</div>
   <div class="nm">${E(p.name)}</div>${p.soldout?`<div class="soldnote">Нөөц дууссан</div>`:""}${price(p)}<hr><div class="d">${fmt(p.desc)}</div>
-  ${p.soldout?`<button class="btn dis" disabled>Нөөц дууссан</button>`:p.price?`<button class="btn" data-a="add" data-i="${i}">Сагсанд нэмэх</button>`:`<a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://www.facebook.com/share/1JFkHKYCg4/?mibextid=wwXIfr" target="_blank" rel="noopener">Асуух (Facebook)</a>`}`);
+  <div class="stk">${p.soldout?`<button class="btn dis" disabled>Нөөц дууссан</button>`:p.price?`<button class="btn" data-a="add" data-i="${i}">Сагсанд нэмэх</button>`:`<a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://www.facebook.com/share/1JFkHKYCg4/?mibextid=wwXIfr" target="_blank" rel="noopener">Асуух (Facebook)</a>`}</div>`);
   const c=$("#cr");c.onscroll=()=>{const k=Math.round(c.scrollLeft/c.clientWidth);document.querySelectorAll(".dt i").forEach((d,j)=>d.classList.toggle("on",j==k))}},
  dot(k){const c=$("#cr");c.scrollTo({left:k*c.clientWidth,behavior:"smooth"})},
  add(i){if(PRODUCTS[i]&&PRODUCTS[i].soldout){toast("Нөөц дууссан");return}cart[i]=(cart[i]||0)+1;save();render();A.close();toast("Сагсанд нэмэгдлээ ✓")},
