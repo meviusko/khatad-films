@@ -26,6 +26,7 @@ const GH = { owner: "meviusko", repo: "narae-company", branch: "main" };
   const form = (p, i) => show(`<div class="t">${i === "" ? "상품 추가" : "상품 수정"}</div>
    <select id="eb">${BRANDS.map(b => `<option${b == p.brand ? " selected" : ""}>${E(b)}</option>`).join("")}</select>
    <input id="en" placeholder="상품명" value="${E(p.name)}"><input id="ep" type="number" placeholder="할인가 (₮ 투그릭, 0이면 가격 문의)" value="${E(p.price)}"><input id="eo" type="number" placeholder="정가 (₮ 투그릭, 선택)" value="${E(p.orig)}">
+   <label style="display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--fg);font-size:15px"><input id="es" type="checkbox" style="width:20px;height:20px;margin:0"${p.soldout ? " checked" : ""}> 품절 (Нөөц дууссан)</label>
    <textarea id="ed" rows="7" placeholder="상세 설명">${E(p.desc)}</textarea>
    <small>사진 1~3장 (첫 번째가 대표 사진, 바꿀 사진만 선택)</small><input id="f0" type="file" accept="image/*"><input id="f1" type="file" accept="image/*"><input id="f2" type="file" accept="image/*">
    <div id="fe" style="color:#c33;font-size:13px;margin-top:8px"></div>
@@ -39,10 +40,15 @@ const GH = { owner: "meviusko", repo: "narae-company", branch: "main" };
       const old = i === "" ? null : PRODUCTS[i], imgs = old ? old.imgs.slice() : [];
       for (let k = 0; k < 3; k++) { const f = $("#f" + k).files[0]; if (!f) continue; const im = await prep(f), path = "photos/p" + Date.now() + "-" + k + "." + im.ext; const r = await put(path, im.b64, null, "사진 추가"); if (!r.ok) throw new Error((await r.json()).message); imgs[k] = path; }
       const list = imgs.filter(Boolean), cover = list[0] || (old && old.cover) || "img/nr_logo.png";
-      const p = { name, brand: $("#eb").value, orig: +$("#eo").value || 0, price: +$("#ep").value || 0, cover, imgs: list.length ? list : [cover], desc: $("#ed").value };
+      const p = { name, brand: $("#eb").value, orig: +$("#eo").value || 0, price: +$("#ep").value || 0, cover, imgs: list.length ? list : [cover], desc: $("#ed").value, soldout: $("#es").checked };
       await commit(d => { if (old) { if (!d[i] || d[i].name !== old.name) throw new Error("다른 곳에서 수정됐어요. 새로고침 후 다시 해주세요."); d[i] = p; } else d.push(p); }, "상품 저장: " + name);
       op[p.brand] = true; render(); show(`<div class="ok"><div class="t">저장했어요</div><p class="d">사이트에는 1~2분 뒤 모든 고객 화면에 반영돼요.</p><button class="btn" data-a="close">확인</button></div>`);
     } catch (e) { btn.disabled = false; btn.textContent = "저장"; $("#fe").textContent = "저장 실패: " + e.message + " (토큰 권한이 Contents: Read and write 인지 확인하세요)"; }
+  };
+  A.sold = async i => {
+    const old = PRODUCTS[i]; if (!old) return;
+    try { await commit(d => { if (!d[i] || d[i].name !== old.name) throw new Error("다른 곳에서 수정됐어요. 새로고침 후 다시 해주세요."); d[i].soldout = !d[i].soldout; }, (old.soldout ? "품절 해제: " : "품절 처리: ") + old.name); render(); toast(old.soldout ? "품절 해제됨 ✓" : "품절 처리됨 ✓"); }
+    catch (e) { alert("저장 실패: " + e.message); }
   };
   A.del = async (i, btn) => {
     if (!confirm("이 상품을 삭제할까요?")) return; const old = PRODUCTS[i];

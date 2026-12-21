@@ -56,6 +56,10 @@ label{display:block;margin-top:10px;font-size:13px;color:var(--mut)}.ok{text-ali
 .cl:active{transform:scale(.98);background:#d3e9fa}.cl small{display:block;color:#5b7f9c;font-size:12px}.cl b{display:block;font-size:17px;color:#1f4e79;word-break:break-all;margin:2px 0}.cl em{display:block;font-style:normal;font-size:11px;color:#6aa3d1}
 .cl.done{background:#d7f0e0;border-color:#a8dbb9}.cl.done em{color:#2e8b57}.cl .cd{margin:2px 0}.bk{background:none;padding:0;margin:4px 0;white-space:normal}.ok .d{white-space:normal;margin:8px 0}
 .ln{text-align:center;padding:6px 0}.ln small{display:block;color:var(--mut);font-size:12px}.ln b{display:block;font-size:17px;color:var(--fg);word-break:break-all;margin:2px 0}
+.pi{position:relative}.pc.so .pi img{opacity:.35;filter:grayscale(1)}.pc.so>b{color:#999}
+.sold{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(70,70,70,.88);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:12px;white-space:nowrap}
+.soldnote{display:block;text-align:center;color:#b3392f;background:#fdeceb;border:1px solid #f3c5c1;border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px;margin:0 0 10px}
+.btn.dis{background:#c9c9c9;border-color:#c9c9c9;color:#fff;cursor:not-allowed}.eds{display:flex;gap:10px;justify-content:center}
 </style></head><body>
 <div class="pg"><div class="w">
 <img class="lg-img" src="img/yoojinpick.png" alt="Yoo Jin Pick">
@@ -77,10 +81,10 @@ const fmt=s=>!s?"":/</.test(s)?s:E(s).replace(/\n/g,"<br>");
 const W=n=>Number(n).toLocaleString()+"₮";
 let cart={},op={},admin=false;try{cart=JSON.parse(localStorage.getItem("nrcart")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("nrcart",JSON.stringify(cart))}catch(e){}};
-const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const cnt=()=>Object.keys(cart).reduce((a,k)=>a+(PRODUCTS[k]&&!PRODUCTS[k].soldout?cart[k]:0),0);
 function render(){$("#cn").textContent=cnt();
  $("#bl").innerHTML=BRANDS.map((b,bi)=>{const L=PRODUCTS.map((p,i)=>[p,i]).filter(x=>x[0].brand==b);
-  const tiles=L.length?L.map(([p,i])=>`<div class="pc"><div class="pi"><img src="${p.cover}" alt="${E(p.name)}" loading="lazy"></div><b>${E(p.name)}</b><button class="vb" data-a="view" data-i="${i}">View</button>${admin?`<button class="ed" data-a="edit" data-i="${i}">수정</button>`:""}</div>`).join(""):`<div class="pc"><div class="pi"><img src="img/nr_logo.png" alt=""></div><b>Coming Soon</b></div>`;
+  const tiles=L.length?L.map(([p,i])=>`<div class="pc${p.soldout?" so":""}"><div class="pi"><img src="${p.cover}" alt="${E(p.name)}" loading="lazy">${p.soldout?`<span class="sold">Нөөц дууссан</span>`:""}</div><b>${E(p.name)}</b><button class="vb" data-a="view" data-i="${i}">View</button>${admin?`<div class="eds"><button class="ed" data-a="edit" data-i="${i}">수정</button><button class="ed" data-a="sold" data-i="${i}">${p.soldout?"품절 해제":"품절 처리"}</button></div>`:""}</div>`).join(""):`<div class="pc"><div class="pi"><img src="img/nr_logo.png" alt=""></div><b>Coming Soon</b></div>`;
   return `<button class="br" data-a="tg" data-i="${bi}">${E(b)}</button>${admin?`<div class="bt"><a data-a="bren" data-i="${bi}">이름 변경</a><a data-a="bdel" data-i="${bi}">삭제</a><a data-a="bup" data-i="${bi}">▲ 위로</a><a data-a="bdn" data-i="${bi}">▼ 아래로</a></div>`:""}`+(op[b]?`<div class="pl">${tiles}${admin?`<div class="pc add" data-a="newp" data-i="${bi}">+<small>상품 추가</small></div>`:""}</div>`:"")}).join("")+(admin?'<button class="br add" data-a="bnew">+ 브랜드 추가</button>':"")}
 function show(h){$("#sh").innerHTML='<button class="x" data-a="close">×</button>'+h;$("#sh").scrollTop=0;$("#sh").style.display=$("#ov").style.display="block"}
 const price=p=>p.price?`<div class="pw">${p.orig?`<s>Борлуулалтын үнэ ${W(p.orig)}</s><br>`:""}<b>Хямдралтай үнэ ${W(p.price)}</b></div>`:`<div class="pw"><b>Үнэ лавлах</b></div>`;
@@ -92,19 +96,21 @@ const A={
  view(i){const p=PRODUCTS[i];
   show(`<img class="lg-img" src="img/yoojinpick.png" alt=""><div class="cr" id="cr">${p.imgs.map(s=>`<div class="sl"><img src="${s}" alt=""></div>`).join("")}</div>
   <div class="dt">${p.imgs.length>1?p.imgs.map((_,k)=>`<i class="${k?"":"on"}" data-a="dot" data-i="${k}"></i>`).join(""):""}</div>
-  <div class="nm">${E(p.name)}</div>${price(p)}<hr><div class="d">${fmt(p.desc)}</div>
-  ${p.price?`<button class="btn" data-a="add" data-i="${i}">Сагсанд нэмэх</button>`:`<a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://www.facebook.com/share/1JFkHKYCg4/?mibextid=wwXIfr" target="_blank" rel="noopener">Асуух (Facebook)</a>`}`);
+  <div class="nm">${E(p.name)}</div>${p.soldout?`<div class="soldnote">Нөөц дууссан</div>`:""}${price(p)}<hr><div class="d">${fmt(p.desc)}</div>
+  ${p.soldout?`<button class="btn dis" disabled>Нөөц дууссан</button>`:p.price?`<button class="btn" data-a="add" data-i="${i}">Сагсанд нэмэх</button>`:`<a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://www.facebook.com/share/1JFkHKYCg4/?mibextid=wwXIfr" target="_blank" rel="noopener">Асуух (Facebook)</a>`}`);
   const c=$("#cr");c.onscroll=()=>{const k=Math.round(c.scrollLeft/c.clientWidth);document.querySelectorAll(".dt i").forEach((d,j)=>d.classList.toggle("on",j==k))}},
  dot(k){const c=$("#cr");c.scrollTo({left:k*c.clientWidth,behavior:"smooth"})},
- add(i){cart[i]=(cart[i]||0)+1;save();render();A.close();toast("Сагсанд нэмэгдлээ ✓")},
+ add(i){if(PRODUCTS[i]&&PRODUCTS[i].soldout){toast("Нөөц дууссан");return}cart[i]=(cart[i]||0)+1;save();render();A.close();toast("Сагсанд нэмэгдлээ ✓")},
  q(i,el){const d=+el.dataset.d;cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];save();render();A.cart()},
- cart(){const it=Object.keys(cart).map(i=>[PRODUCTS[i],cart[i],i]).filter(x=>x[0]);const tot=it.reduce((a,[p,n])=>a+p.price*n,0);
-  show(`<div class="t">Сагс</div>`+(it.length?it.map(([p,n,i])=>`<div class="row"><div>${E(p.name)}<br><small>${W(p.price)}</small></div><div class="q"><button data-a="q" data-i="${i}" data-d="-1">−</button>${n}<button data-a="q" data-i="${i}" data-d="1">+</button></div></div>`).join("")+`<div class="row"><b>Нийт</b><b>${W(tot)}</b></div><button class="btn" data-a="form">Захиалах</button>`:`<div class="empty">Сагс хоосон байна.</div>`))},
+ cart(){const gone=Object.keys(cart).filter(k=>!PRODUCTS[k]||PRODUCTS[k].soldout);gone.forEach(k=>delete cart[k]);if(gone.length){save();render()}
+  const it=Object.keys(cart).map(i=>[PRODUCTS[i],cart[i],i]).filter(x=>x[0]);const tot=it.reduce((a,[p,n])=>a+p.price*n,0);
+  show(`<div class="t">Сагс</div>`+(gone.length?`<div class="soldnote" style="margin:8px 0">Нөөц дууссан бараа сагснаас хасагдлаа</div>`:"")+(it.length?it.map(([p,n,i])=>`<div class="row"><div>${E(p.name)}<br><small>${W(p.price)}</small></div><div class="q"><button data-a="q" data-i="${i}" data-d="-1">−</button>${n}<button data-a="q" data-i="${i}" data-d="1">+</button></div></div>`).join("")+`<div class="row"><b>Нийт</b><b>${W(tot)}</b></div><button class="btn" data-a="form">Захиалах</button>`:`<div class="empty">Сагс хоосон байна.</div>`))},
  form(){show(`<div class="t">Захиалга</div><label>Нэр</label><input id="fn" maxlength="80"><label>Утасны дугаар</label><input id="fp" type="tel" maxlength="30"><label>Хаяг</label><textarea id="fa" rows="3" maxlength="300"></textarea><label>Нэмэлт тайлбар (заавал биш)</label><input id="fm" maxlength="300"><input class="hp" id="fw" tabindex="-1" autocomplete="off"><div id="fe" style="color:#c33;font-size:13px;margin-top:8px"></div><button class="btn" data-a="send">Захиалга баталгаажуулах</button><button class="btn o" data-a="cart">← Буцах</button>`)},
  async send(i,btn){const v=id=>$(id).value.trim(),name=v("#fn"),phone=v("#fp"),address=v("#fa"),er=$("#fe");
   if(!name||phone.replace(/\D/g,"").length<8||!address){er.textContent="Нэр, утасны дугаар, хаягаа зөв бөглөнө үү.";return}
   if(typeof ORDER_URL!=="string"){er.textContent="Алдаа: config.js файлд алдаа байна (ORDER_URL).";return}
-  const items=Object.keys(cart).map(i=>({name:PRODUCTS[i].name,qty:cart[i],price:PRODUCTS[i].price})),total=items.reduce((a,x)=>a+x.price*x.qty,0),code="NR-"+Date.now().toString(36).slice(-4).toUpperCase();
+  const live=Object.keys(cart).filter(k=>PRODUCTS[k]&&!PRODUCTS[k].soldout);if(!live.length){er.textContent="Нөөц дууссан бараа байна. Сагсаа шинэчилнэ үү.";return}
+  const items=live.map(i=>({name:PRODUCTS[i].name,qty:cart[i],price:PRODUCTS[i].price})),total=items.reduce((a,x)=>a+x.price*x.qty,0),code="NR-"+Date.now().toString(36).slice(-4).toUpperCase();
   btn.disabled=true;btn.textContent="...";er.textContent="";
   const url=ORDER_URL.trim(),init={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({code,name,phone,address,note:v("#fm"),items,total,website:v("#fw")})};
   try{if(url){try{const r=await fetch(url,init),j=await r.json();if(!j.ok)throw new Error("rejected")}catch(e){if(e.message==="rejected")throw e;await fetch(url,{...init,mode:"no-cors"})}}}
@@ -121,5 +127,5 @@ const A={
 };
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.i,t)});
 render();
-if(location.hash==="#admin"){const s=document.createElement("script");s.src="admin.js?v="+Date.now();s.onload=()=>setTimeout(()=>{if(!A.bnew)alert("admin.js 파일이 옛날 버전이에요.\nGitHub의 admin.js를 새 파일로 교체해 주세요.")},1500);document.body.appendChild(s)}
+if(location.hash==="#admin"){const s=document.createElement("script");s.src="admin.js?v="+Date.now();s.onload=()=>setTimeout(()=>{if(!A.bnew||!A.sold)alert("admin.js 파일이 옛날 버전이에요.\nGitHub의 admin.js를 새 파일로 교체해 주세요.")},1500);document.body.appendChild(s)}
 </script></body></html>
