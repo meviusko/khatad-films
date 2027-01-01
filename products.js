@@ -218,7 +218,7 @@ const PRODUCTS=[
   "name": "Celladix 131 Sebum Softening Lha Pad",
   "brand": "Celladix 131 Line",
   "price": 72000,
-  "sale": 64800,
+  "sale": 0,
   "cover": "photos/cc6.webp",
   "imgs": [
    "photos/cc6.webp"
