@@ -374,7 +374,7 @@ const PRODUCTS=[
   "name": "PDRN Repair Balm",
   "brand": "Exoreju Anti Aging",
   "price": 119000,
-  "sale": 107000,
+  "sale": 0,
   "cover": "photos/p1796044518832-0.webp",
   "imgs": [
    "photos/p1796044518832-0.webp",
