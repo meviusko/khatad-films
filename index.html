@@ -135,7 +135,7 @@ const A={
     if(r===bank)return `<div class="ln"><b>${E(r.val)}</b></div>`;
     const lab=isH(r)?"Данс эзэмшигч":r.lab;
     return `<div class="ln"><small>${E(lab)}</small><b>${E(r.val)}</b></div>`}).join("")})()}
-  <p class="d">Төлбөр орсны дараа бид тантай холбогдоно.</p><button class="btn" data-a="close">Хаах</button></div>`)}
+  <button class="btn" data-a="close">Хаах</button></div>`)}
 };
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.i,t)});
 render();
