@@ -282,7 +282,7 @@ const PRODUCTS=[
   "name": "Intense soothing mask",
   "brand": "Essello & Facefood",
   "price": 81000,
-  "sale": 72000,
+  "sale": 0,
   "cover": "photos/p1794914469608-0.webp",
   "imgs": [
    "photos/p1794914469608-0.webp",
