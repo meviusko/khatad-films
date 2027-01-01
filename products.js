@@ -194,7 +194,7 @@ const PRODUCTS=[
   "name": "Celladix Balancing 131 Ampoule",
   "brand": "Celladix 131 Line",
   "price": 79000,
-  "sale": 71000,
+  "sale": 0,
   "cover": "photos/cc4.webp",
   "imgs": [
    "photos/cc4.webp"
