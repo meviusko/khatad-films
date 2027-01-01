@@ -32,7 +32,7 @@ const PRODUCTS=[
   "name": "Magic Wave Special Auto Curling Iron Black",
   "brand": "Altist",
   "price": 380000,
-  "sale": 342000,
+  "sale": 0,
   "cover": "photos/p1796904951479-0.webp",
   "imgs": [
    "photos/p1796904951479-0.webp",
