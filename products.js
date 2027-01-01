@@ -230,7 +230,7 @@ const PRODUCTS=[
   "name": "Celladix 131 Capsule Cream",
   "brand": "Celladix 131 Line",
   "price": 76000,
-  "sale": 68000,
+  "sale": 0,
   "cover": "photos/cc7.webp",
   "imgs": [
    "photos/cc7.webp"
