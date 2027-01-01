@@ -116,7 +116,7 @@ const PRODUCTS=[
   "name": "DK Chlorella Scalp Scaling",
   "brand": "Hair & Lip & Toothpaste",
   "price": 52000,
-  "sale": 46800,
+  "sale": 0,
   "cover": "photos/p1797766024218-0.webp",
   "imgs": [
    "photos/p1797766024218-0.webp",
