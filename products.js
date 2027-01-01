@@ -60,7 +60,7 @@ const PRODUCTS=[
   "name": "Silky-Magic Plasma hair dryer",
   "brand": "Altist",
   "price": 495000,
-  "sale": 445000,
+  "sale": 0,
   "cover": "photos/p1796907025748-0.webp",
   "imgs": [
    "photos/p1796907025748-0.webp",
