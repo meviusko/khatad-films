@@ -323,7 +323,7 @@ const PRODUCTS=[
   "name": "Facefood serum lite 30ml",
   "brand": "Essello & Facefood",
   "price": 175000,
-  "sale": 157000,
+  "sale": 0,
   "cover": "photos/p1796311502349-0.webp",
   "imgs": [
    "photos/p1796311502349-0.webp",
