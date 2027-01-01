@@ -296,7 +296,7 @@ const PRODUCTS=[
   "name": "ACODERM Biregen Carboxyl Bifidus  Return Mask",
   "brand": "Essello & Facefood",
   "price": 151000,
-  "sale": 135000,
+  "sale": 0,
   "cover": "photos/p1794915300636-0.webp",
   "imgs": [
    "photos/p1794915300636-0.webp",
