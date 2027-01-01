@@ -170,7 +170,7 @@ const PRODUCTS=[
   "name": "Celladix 131 Gel Cleanser",
   "brand": "Celladix 131 Line",
   "price": 69000,
-  "sale": 62000,
+  "sale": 0,
   "cover": "photos/cc2.webp",
   "imgs": [
    "photos/cc2.webp"
