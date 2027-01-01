@@ -414,7 +414,7 @@ const PRODUCTS=[
   "name": "Суг Суг                      Ислэг",
   "brand": "Sug Sug",
   "price": 271000,
-  "sale": 243000,
+  "sale": 0,
   "cover": "photos/p1796312142124-0.webp",
   "imgs": [
    "photos/p1796312142124-0.webp",
