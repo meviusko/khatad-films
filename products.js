@@ -144,7 +144,7 @@ const PRODUCTS=[
   "name": "Anti-Plaque premium toothpaste",
   "brand": "Hair & Lip & Toothpaste",
   "price": 67000,
-  "sale": 60000,
+  "sale": 0,
   "cover": "photos/p1797767752502-0.webp",
   "imgs": [
    "photos/p1797767752502-0.webp",
