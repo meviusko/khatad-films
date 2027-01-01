@@ -348,7 +348,7 @@ const PRODUCTS=[
   "name": "Enzyme Powder Wash",
   "brand": "Exoreju Anti Aging",
   "price": 69000,
-  "sale": 62000,
+  "sale": 0,
   "cover": "photos/p1796040037224-0.webp",
   "imgs": [
    "photos/p1796040037224-0.webp",
