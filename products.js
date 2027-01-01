@@ -102,7 +102,7 @@ const PRODUCTS=[
   "name": "Dr.Melaxin Bondex Clinic",
   "brand": "Hair & Lip & Toothpaste",
   "price": 150000,
-  "sale": 135000,
+  "sale": 0,
   "cover": "photos/p1797765095695-0.webp",
   "imgs": [
    "photos/p1797765095695-0.webp",
