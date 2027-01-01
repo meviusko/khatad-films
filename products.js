@@ -456,7 +456,7 @@ const PRODUCTS=[
   "name": "Cerocolgi 242 Barrier Cream",
   "brand": "Exoreju Anti Aging",
   "price": 122000,
-  "sale": 109000,
+  "sale": 0,
   "cover": "photos/p1797842233842-0.webp",
   "imgs": [
    "photos/p1797842233842-0.webp",
