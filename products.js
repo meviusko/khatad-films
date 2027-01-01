@@ -46,7 +46,7 @@ const PRODUCTS=[
   "name": "Silky-Magic Clinic Straightener ion-max Wide",
   "brand": "Altist",
   "price": 330000,
-  "sale": 297000,
+  "sale": 0,
   "cover": "photos/p1796905716246-0.webp",
   "imgs": [
    "photos/p1796905716246-0.webp",
