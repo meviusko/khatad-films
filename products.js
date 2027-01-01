@@ -158,7 +158,7 @@ const PRODUCTS=[
   "name": "Celladix 131 5set",
   "brand": "Celladix 131 Line",
   "price": 362000,
-  "sale": 325000,
+  "sale": 0,
   "cover": "photos/cc1.webp",
   "imgs": [
    "photos/cc1.webp"
