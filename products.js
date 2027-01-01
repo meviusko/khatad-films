@@ -242,7 +242,7 @@ const PRODUCTS=[
   "name": "On-Off 6 Cleanser",
   "brand": "Essello & Facefood",
   "price": 136000,
-  "sale": 122000,
+  "sale": 0,
   "cover": "photos/p1796311265844-0.webp",
   "imgs": [
    "photos/p1796311265844-0.webp",
