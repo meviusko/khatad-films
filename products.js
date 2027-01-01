@@ -74,7 +74,7 @@ const PRODUCTS=[
   "name": "Glam&Magic Cordless Hair Styler ion-max",
   "brand": "Altist",
   "price": 300000,
-  "sale": 270000,
+  "sale": 0,
   "cover": "photos/l3.webp",
   "imgs": [
    "photos/l3.webp",
