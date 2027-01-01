@@ -135,7 +135,7 @@ const A={
     if(r===bank)return `<div class="ln"><b>${E(r.val)}</b></div>`;
     const lab=isH(r)?"Данс эзэмшигч":r.lab;
     return `<div class="ln"><small>${E(lab)}</small><b>${E(r.val)}</b></div>`}).join("")})()}
-  <p class="d">Таны захиалга баталгаажуулснаар, хүргэлт 48 цагийн дотор очих бөгөөд хүргэлтийн төлбөр тусдаа 7,000₮ болно.</p><button class="btn" data-a="close">Хаах</button></div>`)}
+  <p class="d">Та төлбөрөө хийж захиалгаа баталгаажуулснаар хүргэлт 48 цагийн дотор очно.<br>Хүргэлтийн төлбөр тусдаа 7,000₮ болно</p><button class="btn" data-a="close">Хаах</button></div>`)}
 };
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.i,t)});
 render();
