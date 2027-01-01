@@ -182,7 +182,7 @@ const PRODUCTS=[
   "name": "Celladix 131 Toner Mist",
   "brand": "Celladix 131 Line",
   "price": 66000,
-  "sale": 59000,
+  "sale": 0,
   "cover": "photos/cc3.webp",
   "imgs": [
    "photos/cc3.webp"
