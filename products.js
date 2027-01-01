@@ -400,7 +400,7 @@ const PRODUCTS=[
   "name": "Tone Up Sun Cream",
   "brand": "Exoreju Anti Aging",
   "price": 64800,
-  "sale": 58000,
+  "sale": 0,
   "cover": "photos/p1796045283158-0.webp",
   "imgs": [
    "photos/p1796045283158-0.webp",
