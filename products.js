@@ -442,7 +442,7 @@ const PRODUCTS=[
   "name": "Суг Суг Глутатион & NMN",
   "brand": "Sug Sug",
   "price": 120000,
-  "sale": 108000,
+  "sale": 0,
   "cover": "photos/p1796477400375-0.webp",
   "imgs": [
    "photos/p1796477400375-0.webp",
