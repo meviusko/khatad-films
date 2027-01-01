@@ -5,7 +5,7 @@ const PRODUCTS=[
   "name": "Deep Exfoliation Gel",
   "brand": "Essello & Facefood",
   "price": 145000,
-  "sale": 130000,
+  "sale": 0,
   "cover": "photos/p1794751353640-0.webp",
   "imgs": [
    "photos/p1794751353640-0.webp",
